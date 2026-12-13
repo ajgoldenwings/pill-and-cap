@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Pill &amp; Cap</title>
+</head>
+<body>
+  <header class="top">
+    <h1><a class="site-title" href="#/">Pill &amp; Cap</a></h1>
+    <!-- R12.4: country selector hidden. To re-enable, restore <div id="country-selector" class="country-selector"></div> and the createCountrySelector call in main.ts. -->
+  </header>
+  <main>
+    <div id="list-view">
+      <p><a id="compare-link" class="back" href="#/compare">Compare interactions</a></p>
+      <p><button id="clear-filters" type="button" class="btn" disabled>Clear all filters</button></p>
+      <div id="table"></div>
+      <section aria-labelledby="chart-title" class="chart-card">
+        <h2 id="chart-title">Substances by class</h2>
+        <div class="chart-wrap"><canvas id="class-chart" role="img" aria-label="Bar chart of substance counts by drug class"></canvas></div>
+      </section>
+    </div>
+    <div id="detail-view" hidden></div>
+    <div id="compare-view" hidden></div>
+  </main>
+  <footer>
+    <p class="notice" role="note">Informational only. Not medical advice and not a substitute for clinical judgment.</p>
+    <p id="last-reviewed" class="muted">Sources last reviewed: not available</p>
+  </footer>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

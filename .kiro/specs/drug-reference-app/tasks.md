@@ -1,0 +1,66 @@
+# Implementation Plan: Drug Reference App
+
+- [x] 1. Scaffold project (partial, see below)
+  - Done: Vite + TypeScript with the site in `./src`, `tabulator-tables`, `chart.js`, `papaparse`, Vitest installed. Still to add: Playwright, ESLint, Zod.
+  - _Requirements: tech steering_
+- [x] 2. Data schemas and validation
+  - [x] 2.1 Zod schemas for all 11 tables
+    - _Requirements: R1_
+  - [x] 2.2 Cross-table checks (foreign keys, unique ids, unique aliases, sorted unique interaction pairs)
+    - _Requirements: R2_
+  - [x] 2.3 Build-time validation plugin that fails with file, row, and field
+    - _Requirements: R2.1 to R2.4_
+  - [x] 2.4 Extract the drug list from `final-quiz-review.md` into `data/substances.csv`
+  - [x] 2.5 Review blank `scientific_name`, `origin_type`, `is_psychoactive` values
+    - _Requirements: R1_
+- [x] 3. Store and indexes
+  - Build the indexes listed in design.md. Unit tests for Medical Role priority and legal lookup with region fallback.
+  - _Requirements: R3.3, R5.2, R5.3_
+- [x] 4. Search
+  - Normalization, alias matching, matched-alias output, tests ("shrooms" returns psilocybin).
+  - _Requirements: R4_
+- [x] 5. Theme tokens and base layout
+  - `tokens.css` light and dark, responsive shell, footer notice, last-reviewed date.
+  - _Requirements: R9, R10, R11_
+- [x] 6. Reference table
+  - [x] 6.1 Tabulator with five columns, badge formatters (text + icon)
+  - [x] 6.2 Sorting, header filters, responsive collapse
+  - [x] 6.3 Country selector, URL state, locale default
+    - _Requirements: R3, R5_
+- [x] 7. Detail view
+  - Sections, source links, stable URLs.
+  - _Requirements: R6_
+- [x] 8. Charts
+  - [x] 8.1 Theme-aware Chart.js helper that listens for OS theme changes
+  - [x] 8.2 Effect likelihood chart (detail) and category count chart (overview)
+  - [x] 8.3 Hidden data table alternatives
+    - _Requirements: R7, R10.2_
+- [x] 9. Interaction compare
+  - Multi-select, matrix, "No data recorded" state.
+  - _Requirements: R8_
+- [x] 10. Verification
+  - [x] 10.1 Playwright: widths 320/768/1280, dark mode emulation and live change, no theme toggle
+  - [x] 10.2 Accessibility pass (axe) in both themes
+    - _Requirements: R9, R10_
+- [~] 11. Deployment (target to be decided)
+- [x] 12. Revision 2
+  - [x] 12.1 Show all medical uses and effects in the detail view, with source link or multi-source dropdown
+    - Include unsourced course-note items with a "No linked source yet" label. Seed `effects.csv` and `substance_effects.csv` so effects appear.
+    - _Requirements: R12.1, R12.2, R12.3_
+  - [x] 12.2 Hide country selector and Legal Status column, default country to US
+    - _Requirements: R12.4_
+  - [x] 12.3 Seed `data/sources.csv` and `data/interactions.csv` with an as-of date
+    - _Requirements: R12.5, R2_
+  - [x] 12.4 Remove left and right padding from the main content area
+    - _Requirements: R12.6_
+  - [x] 12.5 Update Vitest and Playwright tests, then run all suites
+    - _Requirements: R12_
+  - [~] 12.6 Comma-separated medical uses, with "no linked source" shown on hover or press
+    - _Requirements: R12.7_
+  - [x] 12.7 Main content area: no left or right margin, 16px padding on all sides
+    - _Requirements: R12.6_
+- [x] 13. Table header and filters redesign
+  - [x] 13.1 Filter icon popovers per column, search in Name header, working filter clear, Clear all filters button, title links to root
+    - _Requirements: R13_
+  - [x] 13.2 Update Vitest and Playwright tests, run all suites
+    - _Requirements: R13_

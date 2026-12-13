@@ -1,0 +1,51 @@
+/* Theme tokens. Dark values follow the OS setting; there is no toggle.
+   Contrast (WCAG 2.1 AA): text/muted/accent on --bg and --surface >= 4.5:1;
+   each *-text on its *-bg >= 4.5:1 in both themes. */
+:root {
+  color-scheme: light dark;
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --text: #1c2630;
+  --muted: #546273;
+  --border: #d5dce3;
+  --accent: #1f6f8b;
+  --focus: #0b5cad;
+  --badge-bg: #e3eef3;
+  --badge-text: #144a5e;
+
+  /* Severity / status. Always pair with a text label or icon, never color alone. */
+  --sev-minor-bg: #e3f4e8;
+  --sev-minor-text: #14532d;
+  --sev-moderate-bg: #fff3d6;
+  --sev-moderate-text: #6b3f00;
+  --sev-major-bg: #fdecec;
+  --sev-major-text: #9b1c1c;
+  --status-info-bg: #e3eef3;
+  --status-info-text: #144a5e;
+  --status-nodata-bg: #eceff2;
+  --status-nodata-text: #46535f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f151b;
+    --surface: #17202a;
+    --text: #e6edf3;
+    --muted: #9aa8b5;
+    --border: #2b3844;
+    --accent: #5bb3d0;
+    --focus: #7cc0ff;
+    --badge-bg: #1f3a47;
+    --badge-text: #bfe3f0;
+
+    --sev-minor-bg: #12361f;
+    --sev-minor-text: #9be3b0;
+    --sev-moderate-bg: #4a3300;
+    --sev-moderate-text: #ffd58a;
+    --sev-major-bg: #4a1c1c;
+    --sev-major-text: #ffb4b4;
+    --status-info-bg: #1f3a47;
+    --status-info-text: #bfe3f0;
+    --status-nodata-bg: #263340;
+    --status-nodata-text: #b4c0cb;
+  }
+}

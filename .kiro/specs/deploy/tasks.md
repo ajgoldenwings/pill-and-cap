@@ -1,0 +1,42 @@
+# Implementation Plan: Deploy
+- [ ] 1. Repository preparation
+  - [ ] 1.1 Confirm `.gitignore` covers `node_modules`, `dist`, `test-results`, `playwright-report`, `.env*`
+    - _Requirements: R1.2_
+  - [ ] 1.2 Add `engines.node` to `package.json` (or `.nvmrc`) so CI and local use the same Node version
+  - [ ] 1.3 Add `infra/` and `.github/` lines to `.kiro/steering/structure.md`
+- [ ] 2. Infrastructure template
+  - [ ] 2.1 Check how the Site uses URLs (query, hash, or path routes) and decide the error-response rule
+    - _Requirements: R4.6_
+  - [ ] 2.2 Write `infra/template.yaml` per design.md: bucket, bucket policy, certificate, OAC, headers policy, distribution, DNS records, deploy role, outputs
+    - Verify the CSP against `dist/` in a browser before enforcing it.
+    - _Requirements: R4, R5, R6.2 to R6.4_
+  - [ ] 2.3 Run `cfn-lint` and `aws cloudformation validate-template` on the template
+    - _Requirements: R5.4_
+- [ ] 3. Workflows
+  - [ ] 3.1 `.github/workflows/ci.yml` (checks, e2e, site artifact, `workflow_call`)
+    - _Requirements: R2_
+  - [ ] 3.2 `.github/workflows/deploy.yml` (call ci, OIDC, two-pass sync, invalidation, verify, summary)
+    - _Requirements: R3, R6.1, R6.5_
+  - [ ] 3.3 `.github/dependabot.yml` for `github-actions` and `npm`
+  - [ ] 3.4 Add a template lint job that runs only when `infra/**` changes
+    - _Requirements: R5.4_
+  - [ ] 3.5 Check workflow syntax locally (`actionlint` if installed)
+- [ ] 4. Documentation
+  - [ ] 4.1 Add Deploy section to `README.md`: first-time setup, variables, branch protection, deploy, rollback
+    - _Requirements: R7_
+- [ ] 5. Owner actions (need your approval and GitHub account; I will not run these without asking)
+  - [ ] 5.1 `git init`, first commit, create the GitHub repo, push `main`
+    - _Requirements: R1.1_
+  - [ ] 5.2 Create the stack in `us-east-1` and wait for `CREATE_COMPLETE`
+    - _Requirements: R4, R5.3_
+  - [ ] 5.3 Set GitHub repository variables from stack outputs
+    - _Requirements: R6.5_
+  - [ ] 5.4 Enable branch protection on `main` requiring `ci`
+    - _Requirements: R1.3_
+- [ ] 6. End-to-end verification
+  - [ ] 6.1 Open a PR with a deliberate test failure. Confirm `ci` fails and nothing deploys.
+  - [ ] 6.2 Merge a real change. Confirm deploy succeeds and `https://pillandcap.anthonyjamespearson.com` shows it.
+  - [ ] 6.3 Check headers with `curl -I` (HTTPS redirect, HSTS, cache-control on `index.html` and an asset) and that the raw S3 URL is denied.
+    - _Requirements: R4_
+  - [ ] 6.4 Revert the change and confirm the rollback path works.
+    - _Requirements: R7.2_

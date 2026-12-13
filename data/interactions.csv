@@ -1,0 +1,28 @@
+id,substance_a_id,substance_b_id,severity,notes,source_id
+alteplase-warfarin,alteplase,warfarin,major,"Additive bleeding risk; thrombolytic given to an anticoagulated patient raises hemorrhage risk.",curated-interactions
+alteplase-apixaban,alteplase,apixaban,major,"Additive bleeding risk; recent anticoagulant use increases hemorrhage risk with thrombolysis.",curated-interactions
+apixaban-warfarin,apixaban,warfarin,major,"Additive bleeding risk when two anticoagulants are combined; avoid except during planned transitions.",curated-interactions
+apixaban-ibuprofen,apixaban,ibuprofen,moderate,"NSAIDs add to anticoagulant bleeding risk, including GI bleeding.",curated-interactions
+ibuprofen-warfarin,ibuprofen,warfarin,major,"NSAID raises bleeding risk through antiplatelet effect and GI mucosal injury; avoid if possible.",curated-interactions
+metronidazole-warfarin,metronidazole,warfarin,major,"Metronidazole inhibits warfarin metabolism and raises INR; monitor INR closely.",curated-interactions
+ciprofloxacin-warfarin,ciprofloxacin,warfarin,moderate,"Fluoroquinolones can raise INR and bleeding risk; monitor INR.",curated-interactions
+acetaminophen-warfarin,acetaminophen,warfarin,moderate,"Regular or high-dose acetaminophen can raise INR; monitor INR.",curated-interactions
+prednisone-warfarin,prednisone,warfarin,moderate,"Corticosteroids can alter INR and add GI bleeding risk; monitor INR.",curated-interactions
+ibuprofen-methotrexate,ibuprofen,methotrexate,major,"NSAIDs reduce renal clearance of methotrexate and can cause toxicity, especially at high methotrexate doses.",curated-interactions
+amoxicillin-methotrexate,amoxicillin,methotrexate,moderate,"Penicillins can reduce renal clearance of methotrexate and increase toxicity; monitor.",curated-interactions
+digoxin-furosemide,digoxin,furosemide,moderate,"Loop diuretic hypokalemia and hypomagnesemia increase the risk of digoxin toxicity; monitor electrolytes.",curated-interactions
+digoxin-spironolactone,digoxin,spironolactone,moderate,"Spironolactone can raise digoxin levels and interfere with digoxin assays; monitor levels.",curated-interactions
+carvedilol-digoxin,carvedilol,digoxin,moderate,"Carvedilol can raise digoxin levels; additive AV-node slowing. Monitor digoxin level and heart rate.",curated-interactions
+clonidine-metoprolol,clonidine,metoprolol,moderate,"Beta-blocker with clonidine increases risk of bradycardia and rebound hypertension if clonidine is stopped.",curated-interactions
+ibuprofen-prednisone,ibuprofen,prednisone,moderate,"Combined NSAID and corticosteroid raises the risk of GI ulceration and bleeding.",curated-interactions
+furosemide-ibuprofen,furosemide,ibuprofen,moderate,"NSAIDs blunt diuretic and antihypertensive effect and raise the risk of kidney injury.",curated-interactions
+ibuprofen-spironolactone,ibuprofen,spironolactone,moderate,"NSAIDs reduce diuretic effect and raise the risk of hyperkalemia and kidney injury.",curated-interactions
+ciprofloxacin-prednisone,ciprofloxacin,prednisone,moderate,"Fluoroquinolone with corticosteroid increases the risk of tendinitis and tendon rupture.",curated-interactions
+diazepam-gabapentin,diazepam,gabapentin,moderate,"Additive CNS and respiratory depression.",curated-interactions
+diazepam-propofol,diazepam,propofol,moderate,"Additive sedation and respiratory depression; reduce propofol dose and monitor.",curated-interactions
+amitriptyline-diazepam,amitriptyline,diazepam,moderate,"Additive CNS depression and psychomotor impairment.",curated-interactions
+albuterol-metoprolol,albuterol,metoprolol,moderate,"Beta-blockers can antagonize albuterol bronchodilation and may provoke bronchospasm.",curated-interactions
+albuterol-carvedilol,albuterol,carvedilol,moderate,"Nonselective beta-blockade can antagonize albuterol bronchodilation and may provoke bronchospasm.",curated-interactions
+albuterol-furosemide,albuterol,furosemide,moderate,"Both can lower potassium; additive hypokalemia.",curated-interactions
+amitriptyline-clonidine,amitriptyline,clonidine,moderate,"Tricyclic antidepressants can reduce the antihypertensive effect of clonidine.",curated-interactions
+amitriptyline-phenylephrine,amitriptyline,phenylephrine,moderate,"Tricyclic antidepressants can alter pressor response to phenylephrine; monitor blood pressure.",curated-interactions

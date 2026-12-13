@@ -1,0 +1,94 @@
+id,name,effect_type
+adrenal-suppression,Adrenal suppression on abrupt withdrawal,risk
+anaphylaxis,Anaphylaxis or severe hypersensitivity,risk
+anemia,Anemia,risk
+anesthesia,Anesthesia and unconsciousness,desired
+angioedema-skin,Severe skin reactions,risk
+anti-inflammatory,Reduced inflammation,desired
+antianginal,Reduced myocardial oxygen demand,desired
+antiarrhythmic-rate,Ventricular rate control,desired
+antibacterial,Antibacterial activity,desired
+anticoagulation,Anticoagulation,desired
+antifungal,Antifungal activity,desired
+antiprotozoal,Antiprotozoal activity,desired
+antiviral,Antiviral activity,desired
+arrhythmia,Cardiac arrhythmia,risk
+ataxia,Ataxia,side_effect
+bleeding,Bleeding,risk
+bone-density,Increased bone density,desired
+bp-lowering,Blood pressure lowering,desired
+bradycardia,Bradycardia,side_effect
+bronchodilation,Bronchodilation,desired
+cardiac-arrest,Cardiac arrest,risk
+cardiac-contractility,Increased cardiac contractility,desired
+cdiff,Clostridioides difficile infection,risk
+clot-dissolution,Clot dissolution,desired
+constipation,Constipation,side_effect
+cv-risk,Cardiovascular events,risk
+decongestion,Nasal decongestion,desired
+dependence,Physical dependence and withdrawal,risk
+diarrhea,Diarrhea,side_effect
+digoxin-toxicity,Digoxin toxicity,risk
+diuresis,Diuresis,desired
+dizziness,Dizziness,side_effect
+drowsiness,Drowsiness and sedation,side_effect
+dry-mouth,Dry mouth,side_effect
+dysglycemia,Abnormal blood glucose,risk
+edema,Fluid retention and edema,side_effect
+esophagitis,Esophagitis,risk
+fatigue,Fatigue,side_effect
+fever-reduction,Fever reduction,desired
+gi-bleeding,Gastrointestinal bleeding or ulcer,risk
+gi-upset,Gastrointestinal upset,side_effect
+headache,Headache,side_effect
+headache-prevention,Headache prevention,desired
+hearing-loss,Hearing loss or tinnitus,risk
+hepatotoxicity,Liver toxicity,risk
+hr-lowering,Heart rate reduction,desired
+hyperglycemia,Hyperglycemia,side_effect
+hyperkalemia,Hyperkalemia,side_effect
+hypertension-effect,Increased blood pressure,side_effect
+hypocalcemia,Hypocalcemia,risk
+hypoglycemia-masking,Masked hypoglycemia symptoms,risk
+hypokalemia,Hypokalemia,side_effect
+hyponatremia,Hyponatremia,side_effect
+hypotension,Hypotension,side_effect
+immune-suppression,Immune suppression,desired
+infection-risk,Increased infection risk,risk
+infusion-syndrome,Propofol infusion syndrome,risk
+intracranial-bleed,Intracranial hemorrhage,risk
+ldl-lowering,LDL cholesterol lowering,desired
+liver-injury-idio,Drug-induced liver injury,risk
+mood-changes,Mood changes,side_effect
+muscle-pain,Muscle pain,side_effect
+muscle-relaxation,Muscle relaxation,desired
+myelosuppression,Bone marrow suppression,risk
+nausea,Nausea,side_effect
+nephrotoxicity,Kidney injury,risk
+neuropathic-relief,Neuropathic pain relief,desired
+neuropathy,Peripheral neuropathy,risk
+neuropsychiatric,Confusion and abnormal behavior,risk
+onj,Osteonecrosis of the jaw,risk
+osteoporosis,Osteoporosis with long-term use,risk
+pain-relief,Pain relief,desired
+paradoxical-bronchospasm,Paradoxical bronchospasm,risk
+photosensitivity,Photosensitivity,side_effect
+pulmonary-toxicity,Pulmonary toxicity,risk
+rash,Rash,side_effect
+rebound-congestion,Rebound congestion,side_effect
+rebound-hypertension,Rebound hypertension on abrupt withdrawal,risk
+respiratory-depression,Respiratory depression,risk
+rhabdomyolysis,Rhabdomyolysis,risk
+seizure,Seizures,risk
+skin-atrophy,Skin thinning,side_effect
+stomatitis,Mouth sores,side_effect
+suicidality,Suicidal thoughts,risk
+tachycardia,Tachycardia,side_effect
+taste-change,Taste disturbance,side_effect
+tendon-rupture,Tendon rupture,risk
+teratogenicity,Fetal harm in pregnancy,risk
+transaminase,Elevated liver enzymes,side_effect
+tremor,Tremor,side_effect
+urinary-retention,Urinary retention,side_effect
+vomiting,Vomiting,side_effect
+weight-gain,Weight gain,side_effect

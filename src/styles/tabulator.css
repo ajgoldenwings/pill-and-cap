@@ -1,0 +1,26 @@
+/* Overrides the Tabulator "simple" theme so every color comes from tokens.css.
+   Light and dark follow the OS setting through the variables; nothing here is theme-specific. */
+.tabulator { border-color: var(--border); background-color: var(--surface); color: var(--text); }
+.tabulator .tabulator-header { border-bottom-color: var(--border); background-color: var(--surface); color: var(--text); }
+.tabulator .tabulator-header .tabulator-col { border-right-color: var(--border); background: var(--surface); }
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable:hover { background-color: var(--badge-bg); color: var(--text); }
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort="none"] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow { border-bottom-color: var(--muted); border-top-color: var(--muted); }
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort="ascending"] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow { border-bottom-color: var(--accent); }
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort="descending"] .tabulator-col-content .tabulator-col-sorter .tabulator-arrow { border-top-color: var(--accent); }
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort="ascending"],
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort="descending"] { color: var(--text); }
+.tabulator .tabulator-tableholder { background: var(--surface); }
+.tabulator-row { background-color: var(--surface); color: var(--text); border-bottom-color: var(--border); }
+.tabulator-row.tabulator-row-even { background-color: var(--bg); }
+.tabulator-row .tabulator-cell { border-right-color: var(--border); }
+.tabulator-row.tabulator-selected { background-color: var(--badge-bg); color: var(--badge-text); }
+.tabulator-row .tabulator-responsive-collapse { border-top-color: var(--border); border-bottom-color: var(--border); }
+.tabulator-row .tabulator-responsive-collapse table tr td { color: var(--text); }
+.tabulator-row .tabulator-cell .tabulator-responsive-collapse-toggle { background: var(--accent); color: var(--surface); }
+.tabulator .tabulator-footer { border-top-color: var(--border); background: var(--surface); color: var(--text); }
+.tabulator .tabulator-placeholder { color: var(--muted); }
+.tabulator .tabulator-col-resize-handle:hover { background: var(--border); }
+
+/* Badges: bg/text pairs from tokens, icon plus text in markup. */
+.status-info { background: var(--status-info-bg); color: var(--status-info-text); }
+.sev .muted-in-badge { font-weight: 400; }

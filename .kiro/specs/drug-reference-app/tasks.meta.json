@@ -1,0 +1,491 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "2.1 Zod schemas for all 11 tables": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114738375
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114742653
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114784878
+      }
+    ],
+    "2.2 Cross-table checks (foreign keys, unique ids, unique aliases, sorted unique interaction pairs)": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114738459
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114787714
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114939394
+      }
+    ],
+    "2.3 Build-time validation plugin that fails with file, row, and field": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114738507
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114942433
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114995658
+      }
+    ],
+    "2.5 Review blank `scientific_name`, `origin_type`, `is_psychoactive` values": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114738552
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115000598
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115054134
+      }
+    ],
+    "3. Store and indexes": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114738599
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115057054
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115102942
+      }
+    ],
+    "4. Search": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114738639
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115106167
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115132337
+      }
+    ],
+    "5. Theme tokens and base layout": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114738697
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115135830
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115169389
+      }
+    ],
+    "6.1 Tabulator with five columns, badge formatters (text + icon)": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114738734
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115172746
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115253972
+      }
+    ],
+    "6.2 Sorting, header filters, responsive collapse": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114738772
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115257034
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115298200
+      }
+    ],
+    "6.3 Country selector, URL state, locale default": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114738806
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115301334
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115375414
+      }
+    ],
+    "7. Detail view": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114738845
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115378563
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115508045
+      }
+    ],
+    "8.1 Theme-aware Chart.js helper that listens for OS theme changes": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114738883
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115511203
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115546654
+      }
+    ],
+    "8.2 Effect likelihood chart (detail) and category count chart (overview)": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114738925
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115550051
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115619191
+      }
+    ],
+    "8.3 Hidden data table alternatives": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114738972
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115622213
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115662022
+      }
+    ],
+    "9. Interaction compare": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114739015
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115665408
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115755882
+      }
+    ],
+    "10.1 Playwright: widths 320/768/1280, dark mode emulation and live change, no theme toggle": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114739058
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115759573
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115862795
+      }
+    ],
+    "10.2 Accessibility pass (axe) in both themes": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114739096
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115865997
+      },
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115945227
+      }
+    ],
+    "11. Deployment (target to be decided)": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797114739136
+      },
+      {
+        "executionId": "126628a5-8336-472d-83eb-ea73e3635024",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797195888895
+      }
+    ],
+    "2. Data schemas and validation": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115054197
+      }
+    ],
+    "6. Reference table": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115375479
+      }
+    ],
+    "8. Charts": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115662140
+      }
+    ],
+    "10. Verification": [
+      {
+        "executionId": "85887a53-ac3c-4c47-8fe3-e1a82fab8086",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797115945276
+      }
+    ],
+    "12.1 Show all medical uses and effects in the detail view, with source link or multi-source dropdown": [
+      {
+        "executionId": "5504e235-0cb5-4676-90e0-d6e66e86043b",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797135629780
+      },
+      {
+        "executionId": "5504e235-0cb5-4676-90e0-d6e66e86043b",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797135686350
+      },
+      {
+        "executionId": "5504e235-0cb5-4676-90e0-d6e66e86043b",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797135785007
+      }
+    ],
+    "12.2 Hide country selector and Legal Status column, default country to US": [
+      {
+        "executionId": "5504e235-0cb5-4676-90e0-d6e66e86043b",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797135629831
+      },
+      {
+        "executionId": "5504e235-0cb5-4676-90e0-d6e66e86043b",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797135639576
+      },
+      {
+        "executionId": "5504e235-0cb5-4676-90e0-d6e66e86043b",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797135680245
+      }
+    ],
+    "12.3 Seed `data/sources.csv` and `data/interactions.csv` with an as-of date": [
+      {
+        "executionId": "5504e235-0cb5-4676-90e0-d6e66e86043b",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797135629870
+      },
+      {
+        "executionId": "5504e235-0cb5-4676-90e0-d6e66e86043b",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797135637289
+      },
+      {
+        "executionId": "5504e235-0cb5-4676-90e0-d6e66e86043b",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797135679557
+      }
+    ],
+    "12.4 Remove left and right padding from the main content area": [
+      {
+        "executionId": "5504e235-0cb5-4676-90e0-d6e66e86043b",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797135629910
+      },
+      {
+        "executionId": "5504e235-0cb5-4676-90e0-d6e66e86043b",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797135640949
+      },
+      {
+        "executionId": "5504e235-0cb5-4676-90e0-d6e66e86043b",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797135680777
+      }
+    ],
+    "12.5 Update Vitest and Playwright tests, then run all suites": [
+      {
+        "executionId": "5504e235-0cb5-4676-90e0-d6e66e86043b",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797135629948
+      },
+      {
+        "executionId": "5504e235-0cb5-4676-90e0-d6e66e86043b",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797135788496
+      },
+      {
+        "executionId": "5504e235-0cb5-4676-90e0-d6e66e86043b",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797135824433
+      }
+    ],
+    "12. Revision 2": [
+      {
+        "executionId": "5504e235-0cb5-4676-90e0-d6e66e86043b",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797135824468
+      }
+    ],
+    "12.6 Comma-separated medical uses, with \"no linked source\" shown on hover or press": [
+      {
+        "executionId": "4ada0102-231d-4488-91f0-3c6999301133",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797136130662
+      },
+      {
+        "executionId": "4ada0102-231d-4488-91f0-3c6999301133",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797136135187
+      },
+      {
+        "executionId": "126628a5-8336-472d-83eb-ea73e3635024",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797195888940
+      }
+    ],
+    "12.7 Main content area: no left or right margin, 16px padding on all sides": [
+      {
+        "executionId": "21cf1e23-8c05-4a1e-aad2-389486843cca",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797136222360
+      },
+      {
+        "executionId": "21cf1e23-8c05-4a1e-aad2-389486843cca",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797136238514
+      }
+    ],
+    "13.1 Filter icon popovers per column, search in Name header, working filter clear, Clear all filters button, title links to root": [
+      {
+        "executionId": "126628a5-8336-472d-83eb-ea73e3635024",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797195888977
+      },
+      {
+        "executionId": "126628a5-8336-472d-83eb-ea73e3635024",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797195895341
+      },
+      {
+        "executionId": "126628a5-8336-472d-83eb-ea73e3635024",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797195994197
+      }
+    ],
+    "13.2 Update Vitest and Playwright tests, run all suites": [
+      {
+        "executionId": "126628a5-8336-472d-83eb-ea73e3635024",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797195889015
+      },
+      {
+        "executionId": "126628a5-8336-472d-83eb-ea73e3635024",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797195994323
+      }
+    ],
+    "13. Table header and filters redesign": [
+      {
+        "executionId": "126628a5-8336-472d-83eb-ea73e3635024",
+        "chatSessionId": "sess_c8bdfa8e-909a-4e74-84f8-bf4e6174b656",
+        "timestamp": 1797195994365
+      }
+    ]
+  }
+}
