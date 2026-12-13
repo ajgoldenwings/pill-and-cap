@@ -4,6 +4,8 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; over
 .top { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; padding: .75rem 1rem; background: var(--surface); border-bottom: 1px solid var(--border); }
 .top h1 { margin: 0; font-size: 1.25rem; }
 .site-title { display: inline-flex; align-items: center; color: var(--text); text-decoration: none; }
+/* Decorative mark; the title text names the link. */
+.site-logo { width: 32px; height: 32px; margin-right: .5rem; }
 .site-title:hover { text-decoration: underline; }
 .nav-list { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0; padding: 0; list-style: none; }
 .nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .5rem; color: var(--text); text-decoration: none; border-bottom: 2px solid transparent; }

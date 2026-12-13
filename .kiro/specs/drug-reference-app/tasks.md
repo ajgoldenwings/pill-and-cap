@@ -66,3 +66,9 @@
   - [x] 13.3 Name header search becomes an icon button that opens a popover with the search box (R13.2)
   - [x] 13.4 Move the Compare interactions link into the navbar as a menu item (R13.6)
     - _Requirements: R13_
+- [x] 14. Logo and favicon
+  - Pill-and-mushroom SVG in `src/public/favicon.svg`, linked as favicon and shown in the navbar.
+  - _Requirements: R14_
+- [x] 15. Seed medical uses and evidence status
+  - `medical_uses.csv`, `substance_medical_uses.csv`, source `curated-medical-uses`, and a review file for uncertain statuses.
+  - _Requirements: R15, R1.4, R1.8_

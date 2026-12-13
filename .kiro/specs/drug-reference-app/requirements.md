@@ -136,6 +136,21 @@ Acceptance criteria
 6. The "Compare interactions" link shall be a menu item in a navigation landmark (`nav`) in the navbar, next to the site title, and shall no longer appear in the list view body. It shall keep the country query, show `aria-current="page"` (with a visible style that is not color alone) on the compare view, and wrap without horizontal scroll at 320 px.
 7. The header shall remain keyboard accessible, meet 44px touch targets, WCAG 2.1 AA in both themes, and not cause horizontal page scroll at 320 px.
 
+### R14. Logo and favicon
+**User story:** As a user, I want a recognizable mark for the site, so that the tab and the page feel like one product.
+Acceptance criteria
+1. The site shall have an SVG mark that combines a pill and a mushroom cap (the capsule forms the mushroom stem), stored at `src/public/favicon.svg` and used as the favicon.
+2. The mark shall appear in the navbar next to the site title and link to the list view with the title. It shall be decorative (`alt=""`) because the title text names the link.
+3. The mark shall use a dark outline so it stays legible on light and dark tab bars and on both themes, and shall not rely on color alone to be recognizable.
+4. The mark shall be served from the site's own origin, so the Content-Security-Policy (`img-src 'self'`) allows it.
+### R15. Seed medical uses and evidence status
+**User story:** As a clinician, I want the Medical Role column filled in, so that I can see whether each use is approved or less established.
+Acceptance criteria
+1. `data/medical_uses.csv` shall hold one row per distinct use named in the `medical_uses` list of `substances.csv` (case-insensitive), and `data/substance_medical_uses.csv` shall hold one row per substance and use.
+2. Each `substance_medical_uses` row shall carry an `evidence_status` and a `source_id`. The source shall be `curated-medical-uses`, whose title states that it requires clinician verification, in line with `curated-interactions` and `curated-effects`.
+3. Uses that match a regulatory-approved indication for the substance shall be `approved`. Uses supported by trial evidence but not an approved indication for that substance (off-label) shall be `clinical_trial`. No use shall be marked `traditional` without a traditional-use source.
+4. Every status that is not clearly `approved` shall be listed in `.kiro/specs/drug-reference-app/medical-role-review.md` for human confirmation.
+5. After seeding, every substance shall show a Medical Role in the table, and the detail view shall show each use with its source instead of "No linked source yet".
 ## Open questions
 - Which countries must be covered first?
 - Should the site be deployed somewhere specific (GitHub Pages, S3/CloudFront, other)?

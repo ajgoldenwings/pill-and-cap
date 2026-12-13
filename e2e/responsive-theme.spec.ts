@@ -117,12 +117,27 @@ test.describe('revision 2 (R12)', () => {
     await expect(effects.locator('li').first()).toBeVisible();
   });
 
-  test('unsourced items show their label on hover, press and keyboard, and Escape closes it', async ({ page }) => {
+  test('seeded medical uses all have a source and a Medical Role is shown for every substance (R15)', async ({ page }) => {
     await page.goto('/#/s/methotrexate');
     await page.locator('.detail-title').waitFor();
     const uses = page.locator('section[aria-labelledby="d-uses"]');
-    await expect(uses.locator('ul.inline-list')).toHaveCount(1);
-    await expect(uses.getByText('No linked source yet')).toHaveCount(await uses.locator('.tip').count());
+    await expect(uses).toContainText('Leukemia');
+    await expect(uses.getByText('No linked source yet')).toHaveCount(0);
+    await page.goto('/');
+    await page.locator('.tabulator-row').first().waitFor();
+    await expect(page.locator('.tabulator-row .tabulator-cell[tabulator-field="role"]', { hasText: 'Not recorded' })).toHaveCount(0);
+  });
+  test('unsourced items show their label on hover, press and keyboard, and Escape closes it', async ({ page }) => {
+    // No seeded use is unsourced any more, so add one using the same markup the detail view renders.
+    await page.goto('/#/s/methotrexate');
+    await page.locator('.detail-title').waitFor();
+    const uses = page.locator('section[aria-labelledby="d-uses"]');
+    await uses.locator('ul.inline-list').evaluate((ul) => {
+      const li = document.createElement('li');
+      li.innerHTML =
+        '<span class="tip-wrap"><button type="button" class="unsourced" aria-expanded="false" aria-describedby="t-test" data-tip>Test use</button><span class="tip" id="t-test" role="tooltip">No linked source yet</span></span>';
+      ul.append(li);
+    });
     const btn = page.locator('button.unsourced').first();
     expect(await page.locator('button.unsourced').count()).toBeGreaterThan(0);
     const tip = btn.locator('xpath=following-sibling::*[@role="tooltip"]');

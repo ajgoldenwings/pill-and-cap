@@ -1,6 +1,29 @@
 # Pill & Cap
 > Connects prescription tablets with mushroom caps in three tiny words. It is playful, visual, and easy to remember out loud.
 
+## Run locally
+
+Requirements: Node.js 22.12 or newer (`.nvmrc` pins 24; run `nvm use` if you use nvm) and npm.
+
+```
+npm ci          # install dependencies
+npm run dev     # start the dev server at http://localhost:5173
+```
+
+The dev server reloads on changes. The data in `data/` is validated when the app starts, and a bad reference stops it with the file, row and field.
+
+Other commands:
+
+| Command | What it does |
+|---|---|
+| `npm test` | Unit tests (Vitest) |
+| `npm run build` | Type check, validate data, build the site into `dist/` |
+| `npm run preview` | Serve the built `dist/` at http://localhost:4173 |
+| `npx playwright install chromium` | One-time browser download for the end-to-end tests |
+| `npm run test:e2e` | Responsive, theme and accessibility tests (Playwright). It builds and serves the site itself. |
+
+To check the hosting code, see `infra/` and the Deploy section below.
+
 ## Deploy
 
 Live site: https://pillandcap.anthonyjamespearson.com
