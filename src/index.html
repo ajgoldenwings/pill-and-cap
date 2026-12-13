@@ -9,11 +9,15 @@
 <body>
   <header class="top">
     <h1><a class="site-title" href="#/">Pill &amp; Cap</a></h1>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a id="compare-link" class="nav-link" href="#/compare">Compare interactions</a></li>
+      </ul>
+    </nav>
     <!-- R12.4: country selector hidden. To re-enable, restore <div id="country-selector" class="country-selector"></div> and the createCountrySelector call in main.ts. -->
   </header>
   <main>
     <div id="list-view">
-      <p><a id="compare-link" class="back" href="#/compare">Compare interactions</a></p>
       <p><button id="clear-filters" type="button" class="btn" disabled>Clear all filters</button></p>
       <div id="table"></div>
       <section aria-labelledby="chart-title" class="chart-card">

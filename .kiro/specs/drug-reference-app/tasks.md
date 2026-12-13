@@ -63,4 +63,6 @@
   - [x] 13.1 Filter icon popovers per column, search in Name header, working filter clear, Clear all filters button, title links to root
     - _Requirements: R13_
   - [x] 13.2 Update Vitest and Playwright tests, run all suites
+  - [x] 13.3 Name header search becomes an icon button that opens a popover with the search box (R13.2)
+  - [x] 13.4 Move the Compare interactions link into the navbar as a menu item (R13.6)
     - _Requirements: R13_

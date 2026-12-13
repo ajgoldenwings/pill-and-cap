@@ -129,11 +129,12 @@ Acceptance criteria
 
 Acceptance criteria
 1. Each filterable column header shall show a filter icon button (with an accessible name) instead of an always-visible dropdown. Pressing it opens a small menu or popover with the options. The icon shall show an active state (not color alone, e.g. a dot or count) when that column is filtered.
-2. The search box shall move from the navbar into the Name column header, and shall filter the Name column (names, scientific names, aliases per R4).
+2. The Name column header shall show a search icon button (with an accessible name) instead of an always-visible input. Pressing it opens a popover containing the search box, which shall filter the Name column (names, scientific names, aliases per R4). The popover closes on Escape, Enter, or an outside click, and keeps the typed text. The icon shall show an active state (not color alone) while a search is applied.
 3. Choosing the "all" or empty option in a column filter shall clear that filter and restore the rows.
 4. A "Clear all filters" button shall reset every column filter and the search box. It shall be disabled or hidden when no filter is active.
 5. Clicking the site title in the navbar shall navigate to the root (`#/`, list view) and clear no data other than leaving detail or compare views.
-6. The header shall remain keyboard accessible, meet 44px touch targets, WCAG 2.1 AA in both themes, and not cause horizontal page scroll at 320 px.
+6. The "Compare interactions" link shall be a menu item in a navigation landmark (`nav`) in the navbar, next to the site title, and shall no longer appear in the list view body. It shall keep the country query, show `aria-current="page"` (with a visible style that is not color alone) on the compare view, and wrap without horizontal scroll at 320 px.
+7. The header shall remain keyboard accessible, meet 44px touch targets, WCAG 2.1 AA in both themes, and not cause horizontal page scroll at 320 px.
 
 ## Open questions
 - Which countries must be covered first?

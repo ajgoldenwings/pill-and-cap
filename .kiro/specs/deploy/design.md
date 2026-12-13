@@ -3,8 +3,8 @@
 | Decision | Choice | Why | Alternative |
 |---|---|---|---|
 | Hosting | S3 (private) + CloudFront with Origin Access Control | Cheap, fast, fits a static Vite build, deploy is `s3 sync` plus invalidation, fully scriptable from Actions | AWS Amplify Hosting (other sites in this zone appear to use it). Less to define, but ties the build to Amplify rather than Actions. |
-| IaC | One CloudFormation template (`infra/template.yaml`) | No new tooling or dependencies in a vanilla TypeScript repo | CDK. More power, adds a toolchain this project does not need. |
-| AWS auth from GitHub | OIDC role, reusing the existing provider in account `<account-id>` | No stored keys | Access keys in secrets (rejected) |
+| IaC | AWS CDK v2 in TypeScript (`infra/`, own `package.json`) | Owner's choice. L2 constructs wire the OAC, bucket policy, certificate validation and DNS aliases with less code, and the language matches the repo. The account is already CDK-bootstrapped in `us-east-1`. | Plain CloudFormation YAML (used in the first draft). |
+| AWS auth from GitHub | OIDC role, reusing the account's existing provider (its ARN is built from the deploying account, not stored in the repo) | No stored keys | Access keys in secrets (rejected) |
 | Deploy trigger | Push to `main` | Matches "after a commit/PR": PRs run checks, merge publishes | Deploy from every PR (rejected, no preview env) |
 | Region | `us-east-1` | CloudFront certificates must be in `us-east-1`; it is also the CLI default | |
 
@@ -22,15 +22,18 @@ Browser -> Route 53 alias -> CloudFront (ACM cert, headers policy) -> OAC -> pri
 ```
 .github/workflows/ci.yml        pull_request + push (any branch), runs checks
 .github/workflows/deploy.yml    push to main + workflow_dispatch, runs checks then deploys
-infra/template.yaml             CloudFormation
+infra/package.json, tsconfig.json, cdk.json   CDK app (own dependencies)
+infra/bin/app.ts                constants and stack instantiation
+infra/lib/site-stack.ts         the stack
+infra/test/site-stack.test.ts   assertions on the synthesized template
 infra/README.md                 not needed; setup lives in root README.md
 ```
 `infra/` holds tooling only, like `tools/`. `structure.md` steering gets one line for it (task 1.3).
 
 To avoid duplicated steps, `ci.yml` exposes `workflow_call`, and `deploy.yml` calls it as its first job. `ci.yml` triggers on `pull_request` and on `push` to branches other than `main`, so a commit to `main` runs the checks once (inside `deploy.yml`).
 
-## CloudFormation template (`infra/template.yaml`)
-Parameters: `DomainName` (`pillandcap.anthonyjamespearson.com`), `HostedZoneId` (`<hosted-zone-id>`), `GitHubOwner`, `GitHubRepo`, `OidcProviderArn` (`arn:aws:iam::<account-id>:oidc-provider/token.actions.githubusercontent.com`).
+## CDK stack (`infra/lib/site-stack.ts`)
+Constants in `bin/app.ts`: `DomainName` (`pillandcap.anthonyjamespearson.com`), `GitHubOwner` (`ajgoldenwings`), `GitHubRepo` (`pill-and-cap`). Account-specific values are not stored in the repo: the account id comes from the AWS credentials in use (`CDK_DEFAULT_ACCOUNT`), the OIDC provider ARN is built from it, and `HOSTED_ZONE_ID` comes from `infra/.env.local` locally (git-ignored, template in `infra/.env.example`) and from the GitHub repository variable `HOSTED_ZONE_ID` in CI.
 
 Resources
 - `SiteBucket`: `AWS::S3::Bucket`. Block all public access, SSE-S3, versioning on, lifecycle rule expiring noncurrent versions after 30 days.
@@ -40,9 +43,9 @@ Resources
 - `ResponseHeadersPolicy`: HSTS (1 year), nosniff, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, CSP set in task 2.2 after checking what the built Site loads (Tabulator and Chart.js are bundled, so `default-src 'self'` with `style-src 'self' 'unsafe-inline'` is the starting point since Tabulator and Chart.js set inline styles).
 - `Distribution`: alias `DomainName`, `redirect-to-https`, HTTP/2 and HTTP/3, `PriceClass_100`, default root object `index.html`, compression on, managed `CachingOptimized` cache policy. Custom error responses per the routing decision below.
 - `DnsA` and `DnsAAAA`: `AWS::Route53::RecordSet` alias to the distribution (hosted zone id `Z2FDTNDATAQYW2` for CloudFront targets).
-- `DeployRole`: trust policy on `OidcProviderArn` with
+- `DeployRole`: trust policy on the account's GitHub OIDC provider with
   - `token.actions.githubusercontent.com:aud` = `sts.amazonaws.com`
-  - `token.actions.githubusercontent.com:sub` = `repo:<owner>/<repo>:ref:refs/heads/main`
+  - `token.actions.githubusercontent.com:sub` = `repo:ajgoldenwings/pill-and-cap:ref:refs/heads/main`
 
   Inline policy: `s3:ListBucket` on the bucket; `s3:PutObject`, `s3:DeleteObject`, `s3:GetObject` on `bucket/*`; `cloudfront:CreateInvalidation` on the distribution ARN.
 
@@ -134,8 +137,8 @@ The deployed files are the exact artifact the tests ran against, not a second bu
 Action versions are pinned to major tags. Dependabot (`.github/dependabot.yml`, weekly, `github-actions` and `npm`) keeps them current.
 
 ## First-time setup (owner, once)
-1. `git init`, commit, create the GitHub repo, push `main` (the Pipeline's first run will fail the deploy step until step 2 and 3 are done; that is expected).
-2. `aws cloudformation deploy --stack-name pill-and-cap-site --template-file infra/template.yaml --capabilities CAPABILITY_IAM --parameter-overrides GitHubOwner=<owner> GitHubRepo=<repo> ...` in `us-east-1`. Certificate validation usually takes a few minutes. The first CloudFront create takes about 10 minutes.
+1. `git init`, commit, push `main` to https://github.com/ajgoldenwings/pill-and-cap (the Pipeline's first run will fail the deploy step until step 2 and 3 are done; that is expected).
+2. `cd infra && npm ci && npx cdk diff && npx cdk deploy` in `us-east-1` (the account is already bootstrapped there). Certificate validation usually takes a few minutes. The first CloudFront create takes about 10 minutes.
 3. Copy stack outputs into GitHub repository variables (`AWS_DEPLOY_ROLE_ARN`, `AWS_REGION`, `SITE_BUCKET`, `DISTRIBUTION_ID`).
 4. Turn on branch protection for `main` requiring `ci`.
 5. Re-run the failed deploy, or push a commit.
@@ -144,10 +147,10 @@ Action versions are pinned to major tags. Dependabot (`.github/dependabot.yml`, 
 - The DNS record `pillandcap.anthonyjamespearson.com` must not already exist. Checked: no such record in the zone today.
 - The existing OIDC provider may be used by other repos' roles. The stack only references it and never changes or deletes it.
 - A strict CSP can blank the page. Task 2.2 verifies with the built site in a real browser before the header is enforced.
-- The deploy IAM identity used locally (`AWS CLI user`) needs permission to create the resources above. If it lacks them, step 2 fails and the owner picks a different profile.
+- The deploy IAM identity used locally needs permission to create the resources above. If it lacks them, step 2 fails and the owner picks a different profile.
 
 ## Testing
-- `cfn-lint infra/template.yaml` and `aws cloudformation validate-template` locally and in CI.
+- In `infra/`: `npx tsc --noEmit`, `npm test` (CDK assertions on bucket privacy, OAC, TLS, DNS records, role trust and permissions), and `npx cdk synth`, locally and in CI.
 - After stack creation: `curl -I` shows HTTPS, HSTS, correct cache headers on `index.html` versus an `assets/` file, and the S3 bucket URL returns 403.
 - Pipeline test: a PR with a failing unit test is blocked and does not deploy; a merge to `main` deploys and the verify step passes.
 - Rollback test: revert a trivial change and confirm the previous content returns.

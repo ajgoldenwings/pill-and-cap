@@ -10,6 +10,8 @@ src/                     The entire website (Vite root). Nothing site-related li
   ui/                    table, detail view, compare view, charts, filters
   styles/                tokens.css (light and dark variables), base.css
 package.json, vite.config.ts, tsconfig.json   at repo root (tooling only)
+infra/                   AWS CDK app (TypeScript, own package.json) for hosting. See .kiro/specs/deploy.
+.github/                 workflows (ci, deploy, infra-check) and dependabot config
 .kiro/
   steering/              product, tech, structure
   specs/<feature>/       requirements.md, design.md, tasks.md

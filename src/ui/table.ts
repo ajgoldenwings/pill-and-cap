@@ -37,7 +37,9 @@ export function createTable(el: HTMLElement, store: Store, initialCountry: strin
   let query = '';
   let ids: Set<string> | null = null;
   let table!: Tabulator;
-  let searchInput: HTMLInputElement | null = null;
+  // One input for the table's lifetime, so header redraws and popover closes keep the typed text.
+  const searchInput = document.createElement('input');
+  let searchBtn: HTMLButtonElement | null = null;
   const filterButtons = new Map<keyof ColumnFilters, { btn: HTMLButtonElement; title: string }>();
   let clearButton: HTMLButtonElement | null = null;
   let closePopover: (() => void) | null = null;
@@ -53,13 +55,21 @@ export function createTable(el: HTMLElement, store: Store, initialCountry: strin
       badge.hidden = !active;
       badge.textContent = active ? '1' : '';
     }
+    if (searchBtn) {
+      const active = query.trim() !== '';
+      searchBtn.classList.toggle('active', active);
+      searchBtn.setAttribute('aria-label', active ? 'Search Name, active' : 'Search Name');
+      const badge = searchBtn.querySelector<HTMLElement>('.filter-badge')!;
+      badge.hidden = !active;
+      badge.textContent = active ? '1' : '';
+    }
     if (clearButton) clearButton.disabled = !hasActiveFilters(filters, query);
   }
 
   function clearAll() {
     filters = emptyFilters();
     closePopover?.();
-    if (searchInput) searchInput.value = '';
+    searchInput.value = '';
     setQuery('');
   }
 
@@ -176,26 +186,80 @@ export function createTable(el: HTMLElement, store: Store, initialCountry: strin
     return wrap;
   };
 
-  /** Name header with the search box (R13.2). */
+  searchInput.type = 'search';
+  searchInput.className = 'col-search';
+  searchInput.placeholder = 'Search';
+  searchInput.autocomplete = 'off';
+  searchInput.setAttribute('aria-label', 'Search substances by name, scientific name, or alias');
+  searchInput.addEventListener('input', () => setQuery(searchInput.value));
+
+  function openSearchPopover(btn: HTMLButtonElement) {
+    closePopover?.();
+    const pop = document.createElement('div');
+    pop.className = 'filter-pop search-pop';
+    pop.id = 'search-pop';
+    pop.setAttribute('role', 'group');
+    pop.setAttribute('aria-label', 'Search options');
+    pop.append(searchInput);
+    document.body.append(pop);
+    const r = btn.getBoundingClientRect();
+    const w = pop.offsetWidth;
+    pop.style.top = `${Math.round(r.bottom + 4)}px`;
+    pop.style.left = `${Math.round(Math.max(8, Math.min(r.left, window.innerWidth - w - 8)))}px`;
+    btn.setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-controls', pop.id);
+    searchInput.focus();
+
+    const onDocDown = (e: Event) => {
+      const t = e.target as Node;
+      if (!pop.contains(t) && !btn.contains(t)) close(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === 'Enter') {
+        e.preventDefault();
+        close(true);
+      }
+    };
+    // No resize listener here: a phone's on-screen keyboard fires resize and would close the popover.
+    function close(refocus: boolean) {
+      document.removeEventListener('pointerdown', onDocDown, true);
+      pop.removeEventListener('keydown', onKey);
+      pop.remove();
+      btn.setAttribute('aria-expanded', 'false');
+      btn.removeAttribute('aria-controls');
+      closePopover = null;
+      if (refocus) btn.focus();
+    }
+    document.addEventListener('pointerdown', onDocDown, true);
+    pop.addEventListener('keydown', onKey);
+    closePopover = () => close(false);
+  }
+
+  /** Name header with a search icon button that opens the search box (R13.2). */
   const nameTitle = () => {
     const wrap = document.createElement('div');
     wrap.className = 'col-head col-head-name';
     const label = document.createElement('span');
     label.className = 'col-title';
     label.textContent = 'Name';
-    const input = document.createElement('input');
-    input.type = 'search';
-    input.className = 'col-search';
-    input.placeholder = 'Search';
-    input.autocomplete = 'off';
-    input.setAttribute('aria-label', 'Search substances by name, scientific name, or alias');
-    input.addEventListener('input', () => setQuery(input.value));
-    searchInput = input;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'filter-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-haspopup', 'true');
+    btn.innerHTML =
+      '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 10l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="filter-badge" hidden></span>';
+    searchBtn = btn;
+    btn.addEventListener('click', () => {
+      if (btn.getAttribute('aria-expanded') === 'true') closePopover?.();
+      else openSearchPopover(btn);
+    });
     const ctl = document.createElement('span');
-    ctl.className = 'col-ctl col-ctl-search';
-    ctl.append(input);
+    ctl.className = 'col-ctl';
+    ctl.append(btn);
     isolate(ctl);
     wrap.append(label, ctl);
+    refreshUi();
     return wrap;
   };
 

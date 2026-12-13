@@ -179,17 +179,33 @@ test.describe('table header and filters (R13)', () => {
     await expect(page.locator('.filter-pop')).toHaveCount(0);
 
     // Search in Name header, then Clear all.
+    await expect(page.getByRole('searchbox', { name: /Search substances/ })).toHaveCount(0);
+    const searchBtn = page.getByRole('button', { name: 'Search Name' });
+    await searchBtn.click();
+    await expect(searchBtn).toHaveAttribute('aria-expanded', 'true');
     const search = page.getByRole('searchbox', { name: /Search substances/ });
     await search.fill('ibuprofen');
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('searchbox', { name: /Search substances/ })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Search Name, active' })).toBeVisible();
     await expect(page.locator('.tabulator-row')).toHaveCount(1);
     await expect(page.locator('.tabulator-col[tabulator-field="name"]')).toHaveAttribute('aria-sort', 'ascending');
     await clearAll.click();
+    await page.getByRole('button', { name: 'Search Name' }).click();
     await expect(search).toHaveValue('');
+    await page.keyboard.press('Escape');
     await expect(page.locator('.tabulator-row')).toHaveCount(total);
     await expect(clearAll).toBeDisabled();
 
+    // Compare is a navbar menu item, absent from the list body, and marked current on its page.
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    const compare = nav.getByRole('link', { name: 'Compare interactions' });
+    await expect(page.locator('#list-view').getByRole('link', { name: 'Compare interactions' })).toHaveCount(0);
+    await expect(compare).not.toHaveAttribute('aria-current', 'page');
+    await compare.click();
+    await expect(page.locator('#compare-view')).toBeVisible();
+    await expect(compare).toHaveAttribute('aria-current', 'page');
     // Title links to the list view.
-    await page.goto('/#/compare');
     await page.getByRole('link', { name: 'Pill & Cap' }).click();
     await expect(page.locator('#list-view')).toBeVisible();
     expect(new URL(page.url()).hash).toBe('#/');

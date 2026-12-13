@@ -1,31 +1,31 @@
 # Implementation Plan: Deploy
-- [ ] 1. Repository preparation
-  - [ ] 1.1 Confirm `.gitignore` covers `node_modules`, `dist`, `test-results`, `playwright-report`, `.env*`
+- [x] 1. Repository preparation
+  - [x] 1.1 Confirm `.gitignore` covers `node_modules`, `dist`, `test-results`, `playwright-report`, `.env*`
     - _Requirements: R1.2_
-  - [ ] 1.2 Add `engines.node` to `package.json` (or `.nvmrc`) so CI and local use the same Node version
-  - [ ] 1.3 Add `infra/` and `.github/` lines to `.kiro/steering/structure.md`
-- [ ] 2. Infrastructure template
-  - [ ] 2.1 Check how the Site uses URLs (query, hash, or path routes) and decide the error-response rule
+  - [x] 1.2 Add `engines.node` to `package.json` (or `.nvmrc`) so CI and local use the same Node version
+  - [x] 1.3 Add `infra/` and `.github/` lines to `.kiro/steering/structure.md`
+- [x] 2. Infrastructure (CDK)
+  - [x] 2.1 Check how the Site uses URLs (query, hash, or path routes) and decide the error-response rule
     - _Requirements: R4.6_
-  - [ ] 2.2 Write `infra/template.yaml` per design.md: bucket, bucket policy, certificate, OAC, headers policy, distribution, DNS records, deploy role, outputs
+  - [x] 2.2 Write the CDK app in `infra/` per design.md: bucket, certificate, OAC, headers policy, distribution, DNS records, deploy role, outputs
     - Verify the CSP against `dist/` in a browser before enforcing it.
     - _Requirements: R4, R5, R6.2 to R6.4_
-  - [ ] 2.3 Run `cfn-lint` and `aws cloudformation validate-template` on the template
+  - [x] 2.3 Add CDK assertion tests; run type check, tests and `cdk synth`
     - _Requirements: R5.4_
-- [ ] 3. Workflows
-  - [ ] 3.1 `.github/workflows/ci.yml` (checks, e2e, site artifact, `workflow_call`)
+- [x] 3. Workflows
+  - [x] 3.1 `.github/workflows/ci.yml` (checks, e2e, site artifact, `workflow_call`)
     - _Requirements: R2_
-  - [ ] 3.2 `.github/workflows/deploy.yml` (call ci, OIDC, two-pass sync, invalidation, verify, summary)
+  - [x] 3.2 `.github/workflows/deploy.yml` (call ci, OIDC, two-pass sync, invalidation, verify, summary)
     - _Requirements: R3, R6.1, R6.5_
-  - [ ] 3.3 `.github/dependabot.yml` for `github-actions` and `npm`
-  - [ ] 3.4 Add a template lint job that runs only when `infra/**` changes
+  - [x] 3.3 `.github/dependabot.yml` for `github-actions` and `npm`
+  - [x] 3.4 Add an infra check workflow (type check, tests, synth) that runs only when `infra/**` changes
     - _Requirements: R5.4_
-  - [ ] 3.5 Check workflow syntax locally (`actionlint` if installed)
-- [ ] 4. Documentation
-  - [ ] 4.1 Add Deploy section to `README.md`: first-time setup, variables, branch protection, deploy, rollback
+  - [x] 3.5 Check workflow syntax locally (`actionlint` if installed)
+- [x] 4. Documentation
+  - [x] 4.1 Add Deploy section to `README.md`: first-time setup, variables, branch protection, deploy, rollback
     - _Requirements: R7_
 - [ ] 5. Owner actions (need your approval and GitHub account; I will not run these without asking)
-  - [ ] 5.1 `git init`, first commit, create the GitHub repo, push `main`
+  - [ ] 5.1 `git init`, first commit, push `main` to https://github.com/ajgoldenwings/pill-and-cap (repo already created)
     - _Requirements: R1.1_
   - [ ] 5.2 Create the stack in `us-east-1` and wait for `CREATE_COMPLETE`
     - _Requirements: R4, R5.3_

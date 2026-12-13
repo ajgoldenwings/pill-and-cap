@@ -5,6 +5,10 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; over
 .top h1 { margin: 0; font-size: 1.25rem; }
 .site-title { display: inline-flex; align-items: center; color: var(--text); text-decoration: none; }
 .site-title:hover { text-decoration: underline; }
+.nav-list { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0; padding: 0; list-style: none; }
+.nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .5rem; color: var(--text); text-decoration: none; border-bottom: 2px solid transparent; }
+.nav-link:hover { text-decoration: underline; }
+.nav-link[aria-current="page"] { font-weight: 700; border-bottom-color: var(--text); }
 .btn { padding: 0 1rem; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--text); border-radius: 8px; cursor: pointer; }
 .btn:disabled { cursor: not-allowed; opacity: .6; border-color: var(--border); }
 .country-selector { display: flex; gap: .5rem; }
@@ -92,8 +96,8 @@ footer p { margin: .25rem 0; }
 .col-head { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; }
 .col-title { font-weight: 600; }
 .col-ctl { display: inline-flex; }
-.col-ctl-search { flex: 1 1 100%; }
-.col-search { width: 100%; min-width: 0; padding: 0 .6rem; font: inherit; font-weight: 400; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
+.search-pop { padding: .5rem; }
+.col-search { width: min(18rem, calc(100vw - 32px)); min-height: 44px; min-width: 0; padding: 0 .6rem; font: inherit; font-weight: 400; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
 .filter-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .2rem; min-width: 44px; min-height: 44px; padding: 0 .4rem; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 8px; cursor: pointer; }
 .filter-btn:hover { border-color: var(--border); }
 .filter-btn.active { border-color: var(--text); background: var(--badge-bg); color: var(--badge-text); }

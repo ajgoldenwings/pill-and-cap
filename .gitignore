@@ -3,3 +3,7 @@ dist
 .DS_Store
 test-results
 playwright-report
+cdk.out
+.env
+.env.*
+!.env.example

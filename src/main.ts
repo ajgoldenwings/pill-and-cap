@@ -37,6 +37,8 @@ function render() {
   compareView.hidden = !isCompare;
   // The list-view link keeps the country query.
   compareLink.href = compareHref([], withoutIds(location.hash));
+  if (isCompare) compareLink.setAttribute('aria-current', 'page');
+  else compareLink.removeAttribute('aria-current');
   if (!isDetail) disposeDetailCharts();
   if (isCompare) {
     // Re-render only on navigation; the view updates the URL itself when the selection changes.

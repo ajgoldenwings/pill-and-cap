@@ -4,7 +4,7 @@ Pill & Cap is built from GitHub by GitHub Actions and published as a static site
 ## Glossary
 - **Site**: the Vite build output in `./dist`.
 - **Pipeline**: the GitHub Actions workflows in `.github/workflows/`.
-- **Stack**: the CloudFormation stack that holds the hosting resources.
+- **Stack**: the CDK stack (`PillAndCapSite`, deployed as a CloudFormation stack named `pill-and-cap-site`) that holds the hosting resources.
 - **Deploy role**: the IAM role GitHub Actions assumes through OIDC.
 ## Requirements
 ### R1. Repository setup
@@ -42,10 +42,11 @@ Acceptance criteria
 ### R5. Infrastructure as code
 **User story:** As the owner, I want the hosting defined in the repo, so that it can be reviewed and rebuilt.
 Acceptance criteria
-1. All AWS resources in R4 and R6 shall be defined in one CloudFormation template under `infra/`.
-2. The template shall take the domain name, hosted zone id, GitHub owner, and GitHub repo as parameters. It shall hold no secrets.
+1. All AWS resources in R4 and R6 shall be defined as an AWS CDK app in TypeScript under `infra/`, with its own `package.json` so the site's dependencies stay free of CDK.
+2. The domain name, GitHub owner, and GitHub repo shall be constants in `infra/bin/app.ts`. Account-specific identifiers (AWS account id, hosted zone id, OIDC provider ARN) shall not appear in the repo or its history. The account id shall come from the AWS credentials in use, the OIDC provider ARN shall be derived from it, and the hosted zone id shall come from `infra/.env.local` (git-ignored) locally and from the GitHub repository variable `HOSTED_ZONE_ID` in CI.
 3. The Stack shall be created once by the owner from a local shell. After that, the Pipeline shall not change infrastructure.
-4. `aws cloudformation validate-template` (and `cfn-lint` if available) shall pass in CI when the template changes.
+4. When `infra/` changes, CI shall run the type check, the infra unit tests (CDK assertions), and `cdk synth`. All shall pass.
+5. The Stack shall have termination protection on, and the bucket shall be retained if the Stack is deleted.
 ### R6. Deploy credentials
 **User story:** As the owner, I want GitHub to deploy without long-lived AWS keys.
 Acceptance criteria
