@@ -24,3 +24,7 @@
 /* Badges: bg/text pairs from tokens, icon plus text in markup. */
 .status-info { background: var(--status-info-bg); color: var(--status-info-text); }
 .sev .muted-in-badge { font-weight: 400; }
+/* Header hover: the library's hover rules are more specific than the ones above and use light-theme grays. */
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable.tabulator-col-sorter-element:hover { background-color: var(--badge-bg); color: var(--text); }
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort] .tabulator-col-content .tabulator-col-sorter.tabulator-col-sorter-element .tabulator-arrow:hover { border-bottom-color: var(--text); }
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort="descending"] .tabulator-col-content .tabulator-col-sorter.tabulator-col-sorter-element .tabulator-arrow:hover { border-bottom-color: transparent; border-top-color: var(--text); }
