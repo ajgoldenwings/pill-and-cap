@@ -16,6 +16,34 @@ const stack = new SiteStack(app, 'Test', {
 const t = Template.fromStack(stack);
 
 describe('SiteStack', () => {
+  it('also trusts the immutable OIDC subject when github ids are given', () => {
+    const t2 = Template.fromStack(
+      new SiteStack(new App(), 'Test2', {
+        env: { account: '111111111111', region: 'us-east-1' },
+        domainName: 'site.example.com',
+        hostedZoneId: 'Z123',
+        hostedZoneName: 'example.com',
+        githubOwner: 'me',
+        githubRepo: 'repo',
+        githubOwnerId: '1',
+        githubRepoId: '2',
+        oidcProviderArn: 'arn:aws:iam::111111111111:oidc-provider/token.actions.githubusercontent.com',
+      }),
+    );
+    t2.hasResourceProperties('AWS::IAM::Role', {
+      AssumeRolePolicyDocument: {
+        Statement: [
+          Match.objectLike({
+            Condition: {
+              StringEquals: Match.objectLike({
+                'token.actions.githubusercontent.com:sub': ['repo:me/repo:ref:refs/heads/main', 'repo:me@1/repo@2:ref:refs/heads/main'],
+              }),
+            },
+          }),
+        ],
+      },
+    });
+  });
   it('keeps the bucket private, encrypted, versioned and retained', () => {
     t.hasResourceProperties('AWS::S3::Bucket', {
       PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true },
@@ -61,7 +89,7 @@ describe('SiteStack', () => {
             Condition: {
               StringEquals: {
                 'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
-                'token.actions.githubusercontent.com:sub': 'repo:me/repo:ref:refs/heads/main',
+                'token.actions.githubusercontent.com:sub': ['repo:me/repo:ref:refs/heads/main'],
               },
             },
           }),
@@ -74,7 +102,7 @@ describe('SiteStack', () => {
     const policies = t.findResources('AWS::IAM::Policy');
     const actions = Object.values(policies).flatMap((p: any) => p.Properties.PolicyDocument.Statement.flatMap((s: any) => s.Action));
     expect(new Set(actions)).toEqual(
-      new Set(['s3:ListBucket', 's3:PutObject', 's3:DeleteObject', 's3:GetObject', 'cloudfront:CreateInvalidation']),
+      new Set(['s3:ListBucket', 's3:PutObject', 's3:DeleteObject', 's3:GetObject', 'cloudfront:CreateInvalidation', 'cloudfront:GetInvalidation']),
     );
   });
 });

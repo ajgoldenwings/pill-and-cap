@@ -20,4 +20,6 @@ new SiteStack(app, 'PillAndCapSite', {
   hostedZoneName: 'anthonyjamespearson.com',
   githubOwner: 'ajgoldenwings',
   githubRepo: 'pill-and-cap',
+  githubOwnerId: '15148615',
+  githubRepoId: '1495510382',
 });

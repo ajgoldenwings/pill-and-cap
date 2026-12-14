@@ -15,6 +15,9 @@ export interface SiteStackProps extends StackProps {
   hostedZoneName: string;
   githubOwner: string;
   githubRepo: string;
+  /** Numeric GitHub ids. Repos that use immutable OIDC subjects send `repo:owner@ownerId/repo@repoId:...` instead of `repo:owner/repo:...`. */
+  githubOwnerId?: string;
+  githubRepoId?: string;
   /** Override only if the account's GitHub OIDC provider ARN differs from the standard one. */
   oidcProviderArn?: string;
 }
@@ -102,13 +105,17 @@ export class SiteStack extends Stack {
       props.oidcProviderArn ??
       this.formatArn({ service: 'iam', region: '', resource: 'oidc-provider', resourceName: 'token.actions.githubusercontent.com' });
     const provider = iam.OpenIdConnectProvider.fromOpenIdConnectProviderArn(this, 'GitHubOidc', oidcProviderArn);
+    const subjects = [`repo:${props.githubOwner}/${props.githubRepo}:ref:refs/heads/main`];
+    if (props.githubOwnerId && props.githubRepoId) {
+      subjects.push(`repo:${props.githubOwner}@${props.githubOwnerId}/${props.githubRepo}@${props.githubRepoId}:ref:refs/heads/main`);
+    }
     const deployRole = new iam.Role(this, 'DeployRole', {
       description: 'Assumed by GitHub Actions on main to publish the site',
       maxSessionDuration: Duration.hours(1),
       assumedBy: new iam.WebIdentityPrincipal(provider.openIdConnectProviderArn, {
         StringEquals: {
           'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
-          'token.actions.githubusercontent.com:sub': `repo:${props.githubOwner}/${props.githubRepo}:ref:refs/heads/main`,
+          'token.actions.githubusercontent.com:sub': subjects,
         },
       }),
     });
@@ -118,7 +125,7 @@ export class SiteStack extends Stack {
     );
     deployRole.addToPolicy(
       new iam.PolicyStatement({
-        actions: ['cloudfront:CreateInvalidation'],
+        actions: ['cloudfront:CreateInvalidation', 'cloudfront:GetInvalidation'],
         resources: [this.formatArn({ service: 'cloudfront', region: '', resource: 'distribution', resourceName: distribution.distributionId })],
       }),
     );

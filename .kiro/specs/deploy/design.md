@@ -45,9 +45,9 @@ Resources
 - `DnsA` and `DnsAAAA`: `AWS::Route53::RecordSet` alias to the distribution (hosted zone id `Z2FDTNDATAQYW2` for CloudFront targets).
 - `DeployRole`: trust policy on the account's GitHub OIDC provider with
   - `token.actions.githubusercontent.com:aud` = `sts.amazonaws.com`
-  - `token.actions.githubusercontent.com:sub` = `repo:ajgoldenwings/pill-and-cap:ref:refs/heads/main`
+  - `token.actions.githubusercontent.com:sub` is one of `repo:ajgoldenwings/pill-and-cap:ref:refs/heads/main` or, because the repo uses immutable OIDC subjects, `repo:ajgoldenwings@15148615/pill-and-cap@1495510382:ref:refs/heads/main`
 
-  Inline policy: `s3:ListBucket` on the bucket; `s3:PutObject`, `s3:DeleteObject`, `s3:GetObject` on `bucket/*`; `cloudfront:CreateInvalidation` on the distribution ARN.
+  Inline policy: `s3:ListBucket` on the bucket; `s3:PutObject`, `s3:DeleteObject`, `s3:GetObject` on `bucket/*`; `cloudfront:CreateInvalidation` and `cloudfront:GetInvalidation` (needed by `aws cloudfront wait`) on the distribution ARN.
 
 Outputs: `BucketName`, `DistributionId`, `DeployRoleArn`, `SiteUrl`.
 
