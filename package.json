@@ -18,7 +18,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@types/papaparse": "^5.5.2",
     "@types/tabulator-tables": "^6.3.6",
     "typescript": "^7.0.2",
